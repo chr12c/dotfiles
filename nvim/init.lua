@@ -9,7 +9,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.path:append("**")
 vim.opt.wildmode = "noselect:full"
-vim.opt.completeopt:append({ "menuone", "noselect", "fuzzy" })
+vim.opt.completeopt:append("menuone,noselect,fuzzy")
 vim.opt.scrolloff = 1
 vim.opt.updatetime = 50
 vim.opt.guicursor = ""
