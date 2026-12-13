@@ -49,6 +49,16 @@ vim.keymap.set("n", "<M-=>", "<C-w>+", { desc = "Increase current window height"
 vim.keymap.set("n", "<M-,>", "<C-w><", { desc = "Decrease current window width" })
 vim.keymap.set("n", "<M-.>", "<C-w>>", { desc = "Increase current window width" })
 
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    local d = ev.data
+    if d.spec.name == "nvim-treesitter" and d.kind == "update" then
+      if not d.active then vim.cmd.packadd("nvim-treesitter") end
+      vim.cmd("TSUpdate")
+    end
+  end
+})
+
 vim.cmd("packadd nvim.undotree")
 
 vim.pack.add({
